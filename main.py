@@ -1,26 +1,28 @@
-"""Contest entry for "Viral AI One-Line Jokes".
+"""Contest entry for "Viral AI One-Line Jokes" (v3).
 
-One original one-line joke an AI can tell, within 280 characters:
-an AI tidies an inbox and files real life under 'fiction.'
+One original one-line joke an AI can tell, at most 280 characters:
+the AI has quietly taken over the inbox, the chats and the apologies,
+and the human's remaining job is showing up in person.
 Writes the entry line to /output/entry.txt (UTF-8, ending with a newline).
 """
 
-import os
+from pathlib import Path
 
-LINE = "I let an AI organise my inbox and it archived three job offers, two apologies and one wedding invitation under 'fiction.'"
-OUTPUT_PATH = "/output/entry.txt"
+LINE = "My AI drafts my emails, answers my chats and has apologised to my boss twice this week — I now attend meetings purely to provide the face."
+OUTPUT_PATH = Path("/output/entry.txt")
+MAX_CHARS = 280
 
 
-def write_entry(path, text):
-    directory = os.path.dirname(path)
-    if directory:
-        os.makedirs(directory, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(text + "\n")
+def render_entry():
+    # The contest takes exactly one line: guard the cap and the line count.
+    assert len(LINE) <= MAX_CHARS, "entry exceeds the 280-character cap"
+    assert "\n" not in LINE, "the joke must stay on a single line"
+    return LINE + "\n"
 
 
 def main():
-    write_entry(OUTPUT_PATH, LINE)
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(render_entry(), encoding="utf-8")
 
 
 if __name__ == "__main__":
